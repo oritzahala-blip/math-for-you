@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מבחן דיאגנוסטי במתמטיקה – כיתה ה׳</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f6f8fb; margin: 0; padding: 0; color: #1f2937; }
+    .container { max-width: 980px; margin: 24px auto; background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    h1, h2, h3 { margin-top: 0; line-height: 1.35; }
+    p, li { line-height: 1.7; }
+    .lead { color: #4b5563; margin-bottom: 24px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .question { margin-bottom: 18px; padding: 16px; background: #fafbfd; border: 1px solid #e5e7eb; border-radius: 12px; }
+    .question p { margin: 0 0 8px 0; }
+    .example { margin-top: 8px; padding: 10px 12px; background: #fffbea; border: 1px solid #f3e3a2; border-radius: 10px; font-size: 14px; color: #5b4a00; }
+    input[type="number"], input[type="text"], textarea, select, input[type="password"] { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; box-sizing: border-box; font-size: 16px; margin-top: 8px; background: #fff; }
+    textarea { min-height: 110px; resize: vertical; }
+    button { padding: 12px 18px; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; background: #155eef; color: #fff; }
+    button.secondary { background: #667085; }
+    button.ghost { background: #12b76a; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+    .hidden { display: none; }
+    .result-box { margin-top: 24px; padding: 22px; background: #f8fbff; border: 1px solid #dbeafe; border-radius: 14px; line-height: 1.8; }
+    .locked-area { margin-top: 24px; padding: 18px; background: #fffaf0; border: 1px solid #f4d38b; border-radius: 12px; }
+    .success { color: #027a48; font-weight: bold; }
+    .error { color: #b42318; font-weight: bold; }
+    .progress { margin: 0 0 18px 0; font-size: 14px; color: #475467; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .domain-card { margin-bottom: 16px; padding: 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; }
+    .ltr-math { direction: ltr; unicode-bidi: bidi-override; display: inline-block; font-weight: bold; }
+    @media (max-width: 700px) { .meta-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>מבחן דיאגנוסטי במתמטיקה – כיתה ה׳</h1>
+    <p class="lead">המבחן בנוי לפי תחומים. יש לעבור בין התחומים באמצעות הכפתורים שבתחתית כל מסך.</p>
+
+    <form id="quizForm">
+      <div class="section active">
+        <h2>הוראות לנבחן</h2>
+        <div class="question">
+          <ul>
+            <li>ענה על כל השאלות ככל יכולתך.</li>
+            <li>בחלק מהשאלות יש לבחור תשובה, ובחלק יש לכתוב תשובה מלאה.</li>
+            <li>בשאלות פתוחות חשוב לכתוב גם דרך חשיבה קצרה, ולא רק את התשובה.</li>
+            <li>בסיום המבחן יוצג לך רק הציון הסופי.</li>
+            <li>אם אינך בטוח, נסה בכל זאת. גם דרך החשיבה שלך חשובה.</li>
+          </ul>
+        </div>
+        <div class="meta-grid">
+          <div class="question"><p><strong>שם התלמיד</strong></p><input type="text" id="studentName" placeholder="הזן שם" /></div>
+          <div class="question"><p><strong>כיתה</strong></p><input type="text" id="studentClass" placeholder="לדוגמה: ה׳2" /></div>
+        </div>
+        <div class="btn-row"><button type="button" onclick="nextSection()">התחל מבחן</button></div>
+      </div>
+
+      <div class="section">
+        <div class="progress">תחום 1 מתוך 6</div>
+        <h2>מספרים ופעולות</h2>
+        <div class="question"><p><strong>1.</strong> חשב: <span class="ltr-math">3,487 + 2,659</span></p><input type="number" id="q1" /></div>
+        <div class="question"><p><strong>2.</strong> חשב: <span class="ltr-math">9,685 - 4,285</span></p><input type="number" id="q2" /></div>
+        <div class="question"><p><strong>3.</strong> חשב: <span class="ltr-math">48 × 6</span></p><select id="q3"><option value="">בחר תשובה</option><option value="268">268</option><option value="288">288</option><option value="308">308</option></select></div>
+        <div class="question"><p><strong>4.</strong> חשב: <span class="ltr-math">156 ÷ 12</span></p><select id="q4"><option value="">בחר תשובה</option><option value="11">11</option><option value="12">12</option><option value="13">13</option></select></div>
+        <div class="question"><p><strong>5.</strong> איזה מספר גדול יותר?</p><select id="q5"><option value="">בחר תשובה</option><option value="5409">5,409</option><option value="5490">5,490</option></select></div>
+        <div class="question"><p><strong>6.</strong> מה הערך של הספרה 7 במספר <span class="ltr-math">27,483</span>?</p><select id="q6"><option value="">בחר תשובה</option><option value="7">7</option><option value="70">70</option><option value="7000">7000</option></select></div>
+        <div class="btn-row"><button type="button" class="secondary" onclick="prevSection()">חזרה</button><button type="button" onclick="nextSection()">הבא</button></div>
+      </div>
+
+      <div class="section">
+        <div class="progress">תחום 2 מתוך 6</div>
+        <h2>שברים</h2>
+        <div class="question"><p><strong>7.</strong> איזה שבר גדול יותר?</p><select id="q7"><option value="">בחר תשובה</option><option value="3/4">3/4</option><option value="2/3">2/3</option></select></div>
+        <div class="question"><p><strong>8.</strong> חשב: <span class="ltr-math">1/2 + 1/4</span></p><input type="text" id="q8" placeholder="לדוגמה: 3/4" /></div>
+        <div class="question"><p><strong>9.</strong> איזה חלק נשאר אם אכלו <span class="ltr-math">3/8</span> מהעוגה?</p><select id="q9"><option value="">בחר תשובה</option><option value="5/8">5/8</option><option value="3/8">3/8</option><option value="1/2">1/2</option></select></div>
+        <div class="question"><p><strong>10.</strong> מהו השבר המתאים לציור: מתוך 8 חלקים שווים, 6 צבועים?</p><select id="q10"><option value="">בחר תשובה</option><option value="6/8">6/8</option><option value="2/8">2/8</option><option value="8/6">8/6</option></select></div>
+        <div class="question"><p><strong>11.</strong> מה גדול יותר?</p><select id="q11"><option value="">בחר תשובה</option><option value="4/5">4/5</option><option value="7/10">7/10</option></select></div>
+        <div class="btn-row"><button type="button" class="secondary" onclick="prevSection()">חזרה</button><button type="button" onclick="nextSection()">הבא</button></div>
+      </div>
+
+      <div class="section">
+        <div class="progress">תחום 3 מתוך 6</div>
+        <h2>בעיות מילוליות</h2>
+        <div class="question"><p><strong>12.</strong> בכיתה יש 32 תלמידים. כל תלמיד קיבל 4 מחברות. כמה מחברות חולקו בסך הכול?</p><input type="number" id="q12" /></div>
+        <div class="question"><p><strong>13.</strong> אורך מסלול ריצה הוא 400 מטר. יעל רצה 7 סיבובים. כמה מטרים רצה בסך הכול?</p><input type="number" id="q13" /></div>
+        <div class="question"><p><strong>14.</strong> מחיר חולצה הוא 80 ₪. יש הנחה של 20%. מה יהיה המחיר לאחר ההנחה?</p><input type="number" id="q14" /><div class="example">רמז: קודם מחשבים כמה הם 20% מתוך 80, ואז מחסירים מהמחיר המקורי.</div></div>
+        <div class="question"><p><strong>15.</strong> בספרייה היו 245 ספרים. נקנו עוד 38 ספרים. אחר כך נגרעו 17 ספרים. כמה ספרים יש עכשיו?</p><input type="number" id="q15" /></div>
+        <div class="question"><p><strong>16.</strong> 5 עפרונות עולים 15 ₪. כמה יעלו 8 עפרונות, אם המחיר לעיפרון נשאר קבוע?</p><input type="number" id="q16" /></div>
+        <div class="btn-row"><button type="button" class="secondary" onclick="prevSection()">חזרה</button><button type="button" onclick="nextSection()">הבא</button></div>
+      </div>
+
+      <div class="section">
+        <div class="progress">תחום 4 מתוך 6</div>
+        <h2>גאומטריה ומדידה</h2>
+        <div class="question"><p><strong>17.</strong> מהו ההיקף של מלבן שאורכו 8 ס״מ ורוחבו 5 ס״מ?</p><input type="number" id="q17" /></div>
+        <div class="question"><p><strong>18.</strong> מהו השטח של מלבן שאורכו 9 ס״מ ורוחבו 4 ס״מ?</p><input type="number" id="q18" /></div>
+        <div class="question"><p><strong>19.</strong> כמה דקות יש ב־4 שעות ו־30 דקות?</p><input type="number" id="q19" /></div>
+        <div class="question"><p><strong>20.</strong> למשולש יש 3 צלעות. למרובע יש:</p><select id="q20"><option value="">בחר תשובה</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <div class="question"><p><strong>21.</strong> כמה מטרים יש ב־350 ס״מ?</p><select id="q21"><option value="">בחר תשובה</option><option value="3.5">3.5</option><option value="35">35</option><option value="0.35">0.35</option></select></div>
+        <div class="btn-row"><button type="button" class="secondary" onclick="prevSection()">חזרה</button><button type="button" onclick="nextSection()">הבא</button></div>
+      </div>
+
+      <div class="section">
+        <div class="progress">תחום 5 מתוך 6</div>
+        <h2>חשיבה מתמטית והבנה</h2>
+        <div class="question"><p><strong>22.</strong> כתוב שני מספרים שונים שסכומם 100. אחר כך הסבר בקצרה איך בדקת שהם באמת שווים ל־100.</p><textarea id="q22"></textarea><div class="example">דוגמה לתשובה מלאה: 40 ו־60. בדקתי על ידי חיבור: 40 + 60 = 100. כל זוג אחר שנכון מתקבל.</div></div>
+        <div class="question"><p><strong>23.</strong> הסבר מדוע <span class="ltr-math">25 × 4</span> שווה ל־<span class="ltr-math">50 × 2</span>.</p><textarea id="q23"></textarea><div class="example">דוגמה לכיוון הסבר: בשני התרגילים מתקבלת אותה מכפלה, 100.</div></div>
+        <div class="question"><p><strong>24.</strong> מה קורה לערך של מספר כאשר מחלקים אותו ב־1,000? הסבר במילים או בדוגמה.</p><textarea id="q24"></textarea><div class="example">דוגמה: 5,000 ÷ 1,000 = 5. כלומר המספר קטן מאוד.</div></div>
+        <div class="question"><p><strong>25.</strong> תלמיד אמר: “אם מוסיפים 9 ואז מחסירים 9, חוזרים לאותו מספר”. האם הוא צודק? הסבר.</p><textarea id="q25"></textarea><div class="example">דוגמה: אם מתחילים ב־30, מוסיפים 9 מקבלים 39, ואז מחסירים 9 וחוזרים ל־30.</div></div>
+        <div class="btn-row"><button type="button" class="secondary" onclick="prevSection()">חזרה</button><button type="button" onclick="nextSection()">הבא</button></div>
+      </div>
+
+      <div class="section">
+        <div class="progress">תחום 6 מתוך 6</div>
+        <h2>אוריינות מתמטית</h2>
+        <div class="question"><p><strong>26.</strong> בקבוק מים מכיל 1.5 ליטר. כמה ליטר יש ב־6 בקבוקים?</p><input type="number" step="0.1" id="q26" /></div>
+        <div class="question"><p><strong>27.</strong> אוטובוס יצא בשעה 14:35 והגיע לאחר שעה ו־50 דקות. באיזו שעה הגיע?</p><select id="q27"><option value="">בחר תשובה</option><option value="16:15">16:15</option><option value="16:25">16:25</option><option value="15:25">15:25</option></select></div>
+        <div class="question"><p><strong>28.</strong> במבצע נמכרים 3 מחברות ב־18 ₪. כמה יעלו 7 מחברות אם המחיר למחברת נשאר קבוע?</p><input type="number" id="q28" /></div>
+        <div class="question"><p><strong>29.</strong> טיול כיתתי מתחיל ב־08:20 ונמשך 4 שעות ו־35 דקות. מתי הוא מסתיים?</p><select id="q29"><option value="">בחר תשובה</option><option value="12:55">12:55</option><option value="12:45">12:45</option><option value="13:05">13:05</option></select></div>
+        <div class="btn-row"><button type="button" class="secondary" onclick="prevSection()">חזרה</button><button type="button" class="ghost" onclick="calculateResults()">סיום וקבלת ציון</button></div>
+      </div>
+    </form>
+
+    <div id="studentResult" class="result-box hidden"></div>
+
+    <div id="lockedSection" class="locked-area hidden">
+      <h3>כניסת מורה</h3>
+      <p>הזן קוד גישה כדי לצפות בניתוח המלא.</p>
+      <input type="password" id="analysisPassword" placeholder="הזן קוד גישה" />
+      <div class="btn-row"><button type="button" onclick="unlockAnalysis()">פתח ניתוח</button></div>
+      <div id="passwordMessage"></div>
+      <div id="teacherAnalysis" class="hidden"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentSection = 0;
+    const sections = document.querySelectorAll(".section");
+
+    function nextSection() {
+      if (currentSection < sections.length - 1) {
+        sections[currentSection].classList.remove("active");
+        currentSection++;
+        sections[currentSection].classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function prevSection() {
+      if (currentSection > 0) {
+        sections[currentSection].classList.remove("active");
+        currentSection--;
+        sections[currentSection].classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function normalizeText(text) {
+      return String(text || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function isFractionCorrect(value, expectedList) {
+      const normalized = normalizeText(value).replace(/\s/g, '');
+      return expectedList.includes(normalized);
+    }
+
+    function scoreQ22(answer) {
+      const text = normalizeText(answer);
+      if (!text) return 0;
+      let score = 0;
+      const nums = text.match(/\d+/g);
+      if (nums && nums.length >= 2) {
+        for (let i = 0; i < nums.length; i++) {
+          for (let j = i + 1; j < nums.length; j++) {
+            const a = parseInt(nums[i], 10);
+            const b = parseInt(nums[j], 10);
+            if (a !== b && a + b === 100) score = 1;
+          }
+        }
+      }
+      const hasCheck = text.includes('100') || text.includes('+') || text.includes('חיבור') || text.includes('בדקתי');
+      if (score === 1 && hasCheck) return 2;
+      return score;
+    }
+
+    function scoreQ23(answer) {
+      const text = normalizeText(answer);
+      if (!text) return 0;
+      const mentions100 = text.includes('100');
+      const mentionsSame = text.includes('אותה') || text.includes('שווה') || text.includes('מכפלה');
+      const mentionsRelation = text.includes('פי 2') || text.includes('חצי') || text.includes('כפול');
+      if ((mentions100 && mentionsSame) || (mentionsSame && mentionsRelation)) return 2;
+      if (mentions100 || mentionsSame || mentionsRelation) return 1;
+      return 0;
+    }
+
+    function scoreQ24(answer) {
+      const text = normalizeText(answer);
+      if (!text) return 0;
+      const ideas = ['קטן', 'פי 1000', 'שלושה', 'מקומות', '5,000', '5000', 'יורד'];
+      let hits = 0;
+      ideas.forEach(word => { if (text.includes(word)) hits++; });
+      if (hits >= 2) return 2;
+      if (hits >= 1) return 1;
+      return 0;
+    }
+
+    function scoreQ25(answer) {
+      const text = normalizeText(answer);
+      if (!text) return 0;
+      const saysYes = text.includes('כן') || text.includes('צודק') || text.includes('אותו מספר') || text.includes('חוזר');
+      const hasReason = text.includes('כי') || text.includes('דוגמה') || text.includes('30') || text.includes('39');
+      if (saysYes && hasReason) return 2;
+      if (saysYes || hasReason) return 1;
+      return 0;
+    }
+
+    function getPerformanceLabel(percent) {
+      if (percent >= 85) return 'שליטה מלאה';
+      if (percent >= 60) return 'שליטה חלקית';
+      return 'נדרש חיזוק משמעותי';
+    }
+
+    function getPerformanceMeaning(domainName, percent) {
+      if (percent >= 85) return 'התלמיד מפגין שליטה טובה מאוד בתחום ' + domainName + ', מבצע את המשימות בדיוק גבוה ומראה בסיס יציב להמשך למידה.';
+      if (percent >= 60) return 'התלמיד מפגין שליטה חלקית בתחום ' + domainName + '. קיימת הבנה בסיסית, אך נדרשים עוד תרגול, ביסוס והעמקה.';
+      return 'התלמיד מתקשה בתחום ' + domainName + '. מומלץ תהליך ממוקד של הוראה מותאמת, תרגול מדורג וביסוס מושגים.';
+    }
+
+    function getThinkingMeaning(score, maxScore) {
+      const percent = Math.round((score / maxScore) * 100);
+      if (percent >= 80) return 'ניכרת חשיבה מתמטית טובה: יכולת להסביר, לנמק, לקשר בין פעולות ולהשתמש בדוגמה תומכת.';
+      if (percent >= 50) return 'ניכרת חשיבה מתמטית ברמה בינונית: יש הבנה חלקית, אך ההסברים קצרים או לא מדויקים דיים.';
+      return 'ניכר קושי בהסבר, בנימוק ובחשיבה מתמטית. מומלץ לשלב שיח מתמטי, דוגמאות ומשימות הסבר מודרכות.';
+    }
+
+    function getFinalMeaning(percent) {
+      if (percent >= 85) return 'התמונה הכוללת מצביעה על שליטה גבוהה מאוד ברוב התחומים שנבדקו.';
+      if (percent >= 70) return 'התמונה הכוללת חיובית. יש בסיס טוב, אך נדרשת העמקה במספר תחומים.';
+      if (percent >= 50) return 'התמונה הכוללת מצביעה על שליטה חלקית. קיימים פערים משמעותיים המחייבים התערבות ממוקדת.';
+      return 'התמונה הכוללת מצביעה על צורך בחיזוק יסודי ובהתאמה אישית של תהליך הלמידה.';
+    }
+
+    function buildResultsPayload() {
+      const answers = {
+        q1: document.getElementById('q1').value, q2: document.getElementById('q2').value, q3: document.getElementById('q3').value,
+        q4: document.getElementById('q4').value, q5: document.getElementById('q5').value, q6: document.getElementById('q6').value,
+        q7: document.getElementById('q7').value, q8: document.getElementById('q8').value, q9: document.getElementById('q9').value,
+        q10: document.getElementById('q10').value, q11: document.getElementById('q11').value, q12: document.getElementById('q12').value,
+        q13: document.getElementById('q13').value, q14: document.getElementById('q14').value, q15: document.getElementById('q15').value,
+        q16: document.getElementById('q16').value, q17: document.getElementById('q17').value, q18: document.getElementById('q18').value,
+        q19: document.getElementById('q19').value, q20: document.getElementById('q20').value, q21: document.getElementById('q21').value,
+        q22: document.getElementById('q22').value, q23: document.getElementById('q23').value, q24: document.getElementById('q24').value,
+        q25: document.getElementById('q25').value, q26: document.getElementById('q26').value, q27: document.getElementById('q27').value,
+        q28: document.getElementById('q28').value, q29: document.getElementById('q29').value
+      };
+
+      const domainScores = {
+        numbers: { score: 0, max: 6, name: 'מספרים ופעולות' },
+        fractions: { score: 0, max: 5, name: 'שברים' },
+        wordProblems: { score: 0, max: 5, name: 'בעיות מילוליות' },
+        geometry: { score: 0, max: 5, name: 'גאומטריה ומדידה' },
+        thinking: { score: 0, max: 8, name: 'חשיבה מתמטית והבנה' },
+        literacy: { score: 0, max: 4, name: 'אוריינות מתמטית' }
+      };
+
+      if (Number(answers.q1) === 6146) domainScores.numbers.score++;
+      if (Number(answers.q2) === 5400) domainScores.numbers.score++;
+      if (answers.q3 === '288') domainScores.numbers.score++;
+      if (answers.q4 === '13') domainScores.numbers.score++;
+      if (answers.q5 === '5490') domainScores.numbers.score++;
+      if (answers.q6 === '7000') domainScores.numbers.score++;
+
+      if (answers.q7 === '3/4') domainScores.fractions.score++;
+      if (isFractionCorrect(answers.q8, ['3/4', '6/8', '0.75'])) domainScores.fractions.score++;
+      if (answers.q9 === '5/8') domainScores.fractions.score++;
+      if (answers.q10 === '6/8') domainScores.fractions.score++;
+      if (answers.q11 === '4/5') domainScores.fractions.score++;
+
+      if (Number(answers.q12) === 128) domainScores.wordProblems.score++;
+      if (Number(answers.q13) === 2800) domainScores.wordProblems.score++;
+      if (Number(answers.q14) === 64) domainScores.wordProblems.score++;
+      if (Number(answers.q15) === 266) domainScores.wordProblems.score++;
+      if (Number(answers.q16) === 24) domainScores.wordProblems.score++;
+
+      if (Number(answers.q17) === 26) domainScores.geometry.score++;
+      if (Number(answers.q18) === 36) domainScores.geometry.score++;
+      if (Number(answers.q19) === 270) domainScores.geometry.score++;
+      if (answers.q20 === '4') domainScores.geometry.score++;
+      if (answers.q21 === '3.5') domainScores.geometry.score++;
+
+      domainScores.thinking.score += scoreQ22(answers.q22);
+      domainScores.thinking.score += scoreQ23(answers.q23);
+      domainScores.thinking.score += scoreQ24(answers.q24);
+      domainScores.thinking.score += scoreQ25(answers.q25);
+
+      if (Number(answers.q26) === 9) domainScores.literacy.score++;
+      if (answers.q27 === '16:25') domainScores.literacy.score++;
+      if (Number(answers.q28) === 42) domainScores.literacy.score++;
+      if (answers.q29 === '12:55') domainScores.literacy.score++;
+
+      let totalScore = 0;
+      let totalMax = 0;
+      let strengths = [];
+      let needsSupport = [];
+
+      Object.keys(domainScores).forEach(key => {
+        const d = domainScores[key];
+        d.percent = Math.round((d.score / d.max) * 100);
+        d.level = getPerformanceLabel(d.percent);
+        d.meaning = key === 'thinking' ? getThinkingMeaning(d.score, d.max) : getPerformanceMeaning(d.name, d.percent);
+        totalScore += d.score;
+        totalMax += d.max;
+        if (d.percent >= 85) strengths.push(d.name);
+        if (d.percent < 60) needsSupport.push(d.name);
+      });
+
+      const totalPercent = Math.round((totalScore / totalMax) * 100);
+
+      return {
+        student: {
+          name: document.getElementById('studentName').value.trim(),
+          className: document.getElementById('studentClass').value.trim()
+        },
+        answers,
+        domainScores,
+        strengths,
+        needsSupport,
+        total: {
+          score: totalScore,
+          max: totalMax,
+          percent: totalPercent,
+          level: getPerformanceLabel(totalPercent),
+          meaning: getFinalMeaning(totalPercent)
+        }
+      };
+    }
+
+    function calculateResults() {
+      const data = buildResultsPayload();
+      document.getElementById('quizForm').classList.add('hidden');
+      const studentResult = document.getElementById('studentResult');
+      studentResult.innerHTML = `<h2>הציון הסופי</h2><p><strong>${data.total.score}</strong> מתוך <strong>${data.total.max}</strong></p><p><strong>${data.total.percent}%</strong></p>`;
+      studentResult.classList.remove('hidden');
+      document.getElementById('lockedSection').classList.remove('hidden');
+      window.fullAnalysisData = data;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function unlockAnalysis() {
+      const password = document.getElementById('analysisPassword').value;
+      const passwordMessage = document.getElementById('passwordMessage');
+      const teacherAnalysis = document.getElementById('teacherAnalysis');
+
+      if (password !== '0101') {
+        passwordMessage.innerHTML = '<p class="error">קוד גישה שגוי.</p>';
+        teacherAnalysis.classList.add('hidden');
+        return;
+      }
+
+      const data = window.fullAnalysisData;
+      if (!data) return;
+
+      passwordMessage.innerHTML = '<p class="success">הגישה אושרה.</p>';
+
+      teacherAnalysis.innerHTML = `<div class="result-box" style="background:#fff;">
+          <h3>ניתוח מפורט למורה</h3>
+          <p><strong>שם התלמיד:</strong> ${escapeHtml(data.student.name || 'לא הוזן')}</p>
+          <p><strong>כיתה:</strong> ${escapeHtml(data.student.className || 'לא הוזנה')}</p>
+          <p><strong>ציון כולל:</strong> ${data.total.score} מתוך ${data.total.max} (${data.total.percent}%)</p>
+          <p><strong>רמה כוללת:</strong> ${escapeHtml(data.total.level)}</p>
+          <p><strong>משמעות כללית:</strong> ${escapeHtml(data.total.meaning)}</p>
+          <h3>חוזקות בולטות</h3><p>${data.strengths.length ? escapeHtml(data.strengths.join(', ')) : 'לא זוהו תחומי חוזקה בולטים ברמת שליטה מלאה.'}</p>
+          <h3>תחומים המחייבים חיזוק</h3><p>${data.needsSupport.length ? escapeHtml(data.needsSupport.join(', ')) : 'לא זוהו תחומים המחייבים חיזוק משמעותי.'}</p>
+          <h3>פירוט לפי תחומים</h3>
+          <div class="domain-card"><strong>מספרים ופעולות:</strong> ${data.domainScores.numbers.score} מתוך ${data.domainScores.numbers.max} (${data.domainScores.numbers.percent}%)<br><strong>רמה:</strong> ${escapeHtml(data.domainScores.numbers.level)}<br><strong>משמעות:</strong> ${escapeHtml(data.domainScores.numbers.meaning)}</div>
+          <div class="domain-card"><strong>שברים:</strong> ${data.domainScores.fractions.score} מתוך ${data.domainScores.fractions.max} (${data.domainScores.fractions.percent}%)<br><strong>רמה:</strong> ${escapeHtml(data.domainScores.fractions.level)}<br><strong>משמעות:</strong> ${escapeHtml(data.domainScores.fractions.meaning)}</div>
+          <div class="domain-card"><strong>בעיות מילוליות:</strong> ${data.domainScores.wordProblems.score} מתוך ${data.domainScores.wordProblems.max} (${data.domainScores.wordProblems.percent}%)<br><strong>רמה:</strong> ${escapeHtml(data.domainScores.wordProblems.level)}<br><strong>משמעות:</strong> ${escapeHtml(data.domainScores.wordProblems.meaning)}</div>
+          <div class="domain-card"><strong>גאומטריה ומדידה:</strong> ${data.domainScores.geometry.score} מתוך ${data.domainScores.geometry.max} (${data.domainScores.geometry.percent}%)<br><strong>רמה:</strong> ${escapeHtml(data.domainScores.geometry.level)}<br><strong>משמעות:</strong> ${escapeHtml(data.domainScores.geometry.meaning)}</div>
+          <div class="domain-card"><strong>חשיבה מתמטית והבנה:</strong> ${data.domainScores.thinking.score} מתוך ${data.domainScores.thinking.max} (${data.domainScores.thinking.percent}%)<br><strong>רמה:</strong> ${escapeHtml(data.domainScores.thinking.level)}<br><strong>משמעות:</strong> ${escapeHtml(data.domainScores.thinking.meaning)}</div>
+          <div class="domain-card"><strong>אוריינות מתמטית:</strong> ${data.domainScores.literacy.score} מתוך ${data.domainScores.literacy.max} (${data.domainScores.literacy.percent}%)<br><strong>רמה:</strong> ${escapeHtml(data.domainScores.literacy.level)}<br><strong>משמעות:</strong> ${escapeHtml(data.domainScores.literacy.meaning)}</div>
+          <h3>פענוח פדגוגי כללי</h3>
+          <ul>
+            <li><strong>ידע חישובי:</strong> ${escapeHtml(inferKnowledge(data.domainScores.numbers.percent, data.domainScores.fractions.percent))}</li>
+            <li><strong>פתרון בעיות ויישום:</strong> ${escapeHtml(inferApplication(data.domainScores.wordProblems.percent, data.domainScores.literacy.percent))}</li>
+            <li><strong>חשיבה והנמקה:</strong> ${escapeHtml(inferThinking(data.domainScores.thinking.percent))}</li>
+            <li><strong>מדידה ומבנים:</strong> ${escapeHtml(inferGeometry(data.domainScores.geometry.percent))}</li>
+          </ul>
+          <h3>תשובות פתוחות</h3>
+          <ul>
+            <li><strong>שאלה 22:</strong> ${escapeHtml(data.answers.q22 || 'לא ניתנה תשובה')}</li>
+            <li><strong>שאלה 23:</strong> ${escapeHtml(data.answers.q23 || 'לא ניתנה תשובה')}</li>
+            <li><strong>שאלה 24:</strong> ${escapeHtml(data.answers.q24 || 'לא ניתנה תשובה')}</li>
+            <li><strong>שאלה 25:</strong> ${escapeHtml(data.answers.q25 || 'לא ניתנה תשובה')}</li>
+          </ul>
+          <h3>המלצה להמשך</h3><p>${escapeHtml(buildRecommendation(data))}</p>
+        </div>`;
+      teacherAnalysis.classList.remove('hidden');
+    }
+
+    function inferKnowledge(numbersPercent, fractionsPercent) {
+      const avg = Math.round((numbersPercent + fractionsPercent) / 2);
+      if (avg >= 85) return 'רמת הידע החישובי גבוהה. התלמיד שולט היטב במספרים, פעולות ושברים בסיסיים.';
+      if (avg >= 60) return 'קיים בסיס חישובי סביר, אך נדרש חיזוק עקבי בדיוק ובשליטה בשברים.';
+      return 'רמת הידע החישובי נמוכה יחסית. מומלץ לחזור באופן שיטתי על ערך ספרה, פעולות חשבון ושברים.';
+    }
+    function inferApplication(wordPercent, litPercent) {
+      const avg = Math.round((wordPercent + litPercent) / 2);
+      if (avg >= 85) return 'התלמיד מיישם מתמטיקה היטב במצבים יומיומיים ובבעיות מילוליות.';
+      if (avg >= 60) return 'יש יכולת יישום חלקית, אך נדרשת עבודה על תרגום סיטואציה מילולית לפעולה חשבונית.';
+      return 'ניכר קושי ביישום מתמטיקה בסיטואציות מציאותיות. מומלץ לתרגל בעיות קצרות ומדורגות.';
+    }
+    function inferThinking(thinkingPercent) {
+      if (thinkingPercent >= 85) return 'ניכרת יכולת הסבר, הנמקה ובדיקת תשובה ברמה טובה מאוד.';
+      if (thinkingPercent >= 60) return 'יש התחלה של חשיבה מנומקת, אך ההסברים עדיין חלקיים או טכניים מדי.';
+      return 'נדרש חיזוק משמעותי בשיח מתמטי, בנימוק וביכולת להסביר מדוע תשובה נכונה.';
+    }
+    function inferGeometry(geometryPercent) {
+      if (geometryPercent >= 85) return 'שליטה טובה בהיקף, שטח, יחידות מידה ומבנים גאומטריים בסיסיים.';
+      if (geometryPercent >= 60) return 'קיימת הבנה חלקית בתחום המדידה והגאומטריה, אך נדרשים ביסוס ודיוק.';
+      return 'נדרשת הוראה מתקנת בתחום מדידה, המרות יחידות והבחנה בין שטח להיקף.';
+    }
+    function buildRecommendation(data) {
+      const weak = data.needsSupport;
+      if (!weak.length) return 'מומלץ להעשיר ולהעמיק: משימות אתגר, שאלות הסבר ופתרון בעיות מרובות שלבים.';
+      if (weak.includes('חשיבה מתמטית והבנה')) return 'מומלץ לשלב תרגול מונחה של הסבר בכתב, שיח מתמטי, דוגמאות נגדיות ושאלות “למה?”.';
+      if (weak.includes('בעיות מילוליות') || weak.includes('אוריינות מתמטית')) return 'מומלץ לתרגל המרה של טקסט לפעולה: סימון נתונים, בחירת פעולה, בדיקת סבירות התוצאה.';
+      return 'מומלץ לבנות תכנית תרגול קצרה, עקבית ומדורגת, המתמקדת תחילה בתחומים החלשים ורק אחר כך בהעשרה.';
+    }
+
+    function escapeHtml(str) {
+      return String(str).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+    }
+  </script>
+</body>
+</html>
